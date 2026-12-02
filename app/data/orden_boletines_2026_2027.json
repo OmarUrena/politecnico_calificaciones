@@ -1,0 +1,145 @@
+{
+  "reference_year": "2026-2027",
+  "academics": {
+    "4": [
+      "Lengua Española",
+      "Lenguas Extranjeras – Inglés",
+      "Matemática",
+      "Ciencias Sociales",
+      "Ciencias de la Naturaleza – Biología",
+      "Educación Artística",
+      "Educación Física",
+      "Formación Integral Humana y Religiosa"
+    ],
+    "5": [
+      "Lengua Española",
+      "Lenguas Extranjeras – Inglés Técnico",
+      "Matemática",
+      "Ciencias Sociales",
+      "Ciencias de la Naturaleza – Química",
+      "Educación Artística",
+      "Educación Física",
+      "Formación Integral Humana y Religiosa"
+    ],
+    "6": [
+      "Lengua Española",
+      "Lenguas Extranjeras – Inglés Técnico",
+      "Matemática",
+      "Ciencias Sociales",
+      "Ciencias de la Naturaleza – Física",
+      "Educación Artística",
+      "Educación Física",
+      "Formación Integral Humana y Religiosa"
+    ]
+  },
+  "modules": {
+    "4": {
+      "A": [
+        "Tecnologías Digitales",
+        "Análisis y diseño de sistemas informáticos",
+        "Diseño y desarrollo de base de datos",
+        "Diseño de portales web y recursos multimedia"
+      ],
+      "B": [
+        "Tecnologías Digitales",
+        "Morfofunción del organismo humano",
+        "Servicios de farmacia",
+        "Dispensación y uso racional de medicamentos"
+      ],
+      "C": [
+        "Tecnologías Digitales",
+        "Morfofunción del organismo humano",
+        "Servicios de farmacia",
+        "Dispensación y uso racional de medicamentos"
+      ],
+      "D": [
+        "Tecnologías Digitales",
+        "Atención al Cliente Digital",
+        "Gestión de Productos en Puntos de Ventas",
+        "Ventas Multicanal",
+        "Marketing y Fidelización de clientes"
+      ],
+      "E": [
+        "Tecnologías Digitales",
+        "Atención al Cliente Digital",
+        "Gestión de Productos en Puntos de Ventas",
+        "Ventas Multicanal",
+        "Marketing y Fidelización de clientes"
+      ],
+      "F": [
+        "Tecnologías Digitales",
+        "Gestión de la Comunicación y Atención al Cliente",
+        "Gestión de la Información, Archivo y Seguridad Digital",
+        "Gestión de Aprovisionamiento, Almacén y Operaciones de Venta",
+        "Gestión de Tesorería y Operaciones Bancarias"
+      ]
+    },
+    "5": {
+      "A": [
+        "Formación y Orientación Laboral",
+        "Dispensación de Productos Sanitarios y Parafarmacéuticos",
+        "Elaboración de Fórmulas Magistrales",
+        "Farmacia Hospitalaria"
+      ],
+      "B": [
+        "Formación y Orientación Laboral",
+        "Dispensación de Productos Sanitarios y Parafarmacéuticos",
+        "Elaboración de Fórmulas Magistrales",
+        "Farmacia Hospitalaria"
+      ],
+      "C": [
+        "Formación y Orientación Laboral",
+        "Desarrollo de Aplicaciones y Sistemas de Información",
+        "Administración de Base de Datos",
+        "Análisis y Diseño de Reporte"
+      ],
+      "D": [
+        "Formación y Orientación Laboral",
+        "Técnicas de Ventas",
+        "Marketing",
+        "Contabilidad"
+      ],
+      "E": [
+        "Formación y Orientación Laboral",
+        "Técnicas de Ventas",
+        "Marketing",
+        "Contabilidad"
+      ],
+      "F": [
+        "Formación y Orientación Laboral",
+        "Impuesto al Consumo y Vehículos de Motor",
+        "Gestión y Tramitación en las Administraciones Públicas y Tributarias",
+        "Contabilidad",
+        "Impuestos Sobre la Renta"
+      ]
+    },
+    "6": {
+      "A": [
+        "Emprendimiento",
+        "Implementación y mantenimiento de aplicaciones y sistemas informáticos",
+        "Desarrollo e implementación de soluciones web y multimedia",
+        "Formación en Centros de Trabajo"
+      ],
+      "B": [
+        "Emprendimiento",
+        "Primeros Auxilios",
+        "Promoción de la Salud y Prevención de Enfermedades",
+        "Formación en Centros de Trabajo"
+      ],
+      "C": [
+        "Emprendimiento",
+        "Organización de un Sistema de Información de Consumo",
+        "Técnicas de Entrevistas y Encuestas",
+        "Impuesto de Consumo",
+        "Formación en Centros de Trabajo"
+      ],
+      "D": [
+        "Emprendimiento",
+        "Comercialización de Productos y Servicios Financieros y Seguros",
+        "Organización y Gestión de la Asistencia a la Dirección",
+        "Impuestos Aduaneros y Municipales",
+        "Formación en Centros de Trabajo"
+      ]
+    }
+  }
+}

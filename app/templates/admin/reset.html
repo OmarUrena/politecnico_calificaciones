@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Restablecer contraseña{% endblock %}
+{% block content %}
+<div class="card border-0 shadow-sm rounded-4 p-4 mx-auto" style="max-width:560px">
+<h1 class="h3">Restablecer contraseña</h1><p>Cuenta: {{ user.username }}</p>
+<form method="post">{{ form.hidden_tag() }}
+<div class="mb-3">{{ form.password.label(class="form-label") }} {{ form.password(class="form-control", autocomplete="new-password") }}
+{% for error in form.password.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}</div>
+<button class="btn btn-primary" type="submit">Guardar contraseña</button>
+<a class="btn btn-outline-secondary" href="{{ url_for('admin.users') }}">Cancelar</a>
+</form></div>
+{% endblock %}

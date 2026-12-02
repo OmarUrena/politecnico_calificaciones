@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<a href="{{ url_for('academic.records', key='enrollments') }}">← Matrículas</a>
+<h1>Promover estudiantes</h1>
+<p>Se crearán matrículas nuevas para todos los estudiantes de la sección de origen. Las matrículas anteriores no se borrarán. Si algún estudiante ya tiene matrícula en el año de destino, se cancela toda la operación.</p>
+<form method="post" class="card p-4" style="max-width:650px">
+{{ form.hidden_tag() }}
+{% for field in (form.source_section_id, form.target_section_id) %}
+<div class="mb-3">{{ field.label(class="form-label") }}{{ field(class="form-select") }}
+{% for error in field.errors %}<p class="text-danger">{{ error }}</p>{% endfor %}</div>
+{% endfor %}
+{{ form.submit(class="btn btn-primary") }}
+</form>{% endblock %}

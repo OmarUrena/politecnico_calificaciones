@@ -1,0 +1,227 @@
+{% extends "base.html" %}
+{% block title %}Acta final de calificaciones{% endblock %}
+{% block content %}
+<style>
+/* ACTA_FINAL_MINERD_V1: solo presentación, sin cálculos ni escrituras. */
+.acta-toolbar {display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+.acta-warning {padding:10px 14px;background:#fff6df;border:1px solid #e6cd93;border-radius:6px;font-size:13px;margin-bottom:14px}
+.acta-page {
+  background:#fff;color:#152640;max-width:1190px;margin:0 auto 18px;
+  padding:11px 13px 12px;box-shadow:0 1px 7px #b8c5d6;
+  font-family:Arial,Helvetica,sans-serif;
+  box-sizing:border-box;
+  --line:#566272;
+}
+.acta-header {
+  display:grid;grid-template-columns:66px minmax(0,1fr) 66px;gap:10px;
+  align-items:center;min-height:62px;
+}
+.acta-header img{max-height:54px;max-width:65px;object-fit:contain}
+.acta-header .right-logo{text-align:right}
+.acta-heading{text-align:center;min-width:0}
+.acta-heading .sup{font-size:10px;font-weight:700;line-height:1.2}
+.acta-heading h1{font-size:17px;line-height:1.1;margin:3px 0 1px;font-weight:800;color:#0f2b5d}
+.acta-heading .year{font-size:11px;font-weight:700}
+.acta-grade-band{background:#0d2b60;color:white;text-align:center;font-size:10px;font-weight:700;padding:5px;margin:6px 0}
+.acta-facts{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:2px 8px;font-size:10px;margin-bottom:6px}
+.acta-facts div{border:1px solid #8492a5;padding:3px 5px;text-align:center;min-width:0}
+.acta-facts strong{font-weight:700}
+.acta-table{width:100%;border-collapse:collapse;table-layout:fixed;line-height:1.05}
+.acta-table th,.acta-table td{border:1px solid var(--line);padding:1px 1px;text-align:center;vertical-align:middle}
+.acta-table thead th{background:#d8e6f3;color:#081e40;font-weight:800;font-size:8px}
+.acta-table .head-deep{background:#0d2b60;color:#fff}
+.acta-table .col-num{width:23px}
+.acta-table .col-student{width:20%}
+.acta-table .student-name{
+  text-align:left;font-size:7px;line-height:1.05;font-weight:600;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  padding-left:3px;
+}
+.acta-table tbody td{height:17px;font-size:7.7px}
+.acta-table .empty{background:#fff}
+.acta-footer{display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px;margin-top:18px;align-items:end}
+.acta-signature{text-align:center;font-size:9px}
+.acta-signature .acta-sign-name{height:14px;font-weight:700;color:#112f68;font-style:italic}
+.acta-signature .acta-sign-line{border-bottom:1px solid #556375;margin:0 6px 3px}
+.acta-footnote{text-align:center;font-size:8px;color:#556274;margin-top:9px}
+.acta-module-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 14px;margin:5px 0;font-size:9px}
+.acta-module-legend div{overflow-wrap:anywhere}
+.acta-module-legend strong{color:#0d2b60}
+.acta-tech .acta-table .col-student{width:31%}
+.acta-tech .acta-table tbody td{height:18px}
+.acta-placeholder-note{text-align:center;color:#556274;font-size:9px;margin:6px 0}
+@media screen and (max-width:850px){
+ .acta-scroll{overflow-x:auto}
+ .acta-page{min-width:1060px}
+}
+@media print{
+ @page{size:letter landscape;margin:4.5mm}
+ html,body{margin:0!important;padding:0!important;background:white!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body>header,header,nav,body>footer,footer,.no-print,.acta-toolbar,.acta-warning{display:none!important}
+ main.container{margin:0!important;padding:0!important;max-width:none!important;width:100%!important}
+ .acta-scroll{overflow:visible!important}
+ .acta-page{
+   box-shadow:none!important;border:0!important;margin:0!important;max-width:none!important;
+   padding:0!important;width:100%!important;
+   height:auto!important;break-after:page;page-break-after:always;
+   break-inside:avoid;page-break-inside:avoid;
+ }
+ .acta-page:last-of-type{break-after:auto;page-break-after:auto}
+ .acta-header{min-height:20mm;grid-template-columns:20mm minmax(0,1fr) 20mm;gap:2mm}
+ .acta-header img{max-width:18mm;max-height:18mm}
+ .acta-heading .sup{font-size:8.1px}
+ .acta-heading h1{font-size:15px;margin:1mm 0}
+ .acta-heading .year{font-size:9px}
+ .acta-grade-band{padding:1.5mm 0;margin:1.5mm 0;font-size:9px}
+ .acta-facts{font-size:8px;gap:.5mm 1.5mm;margin-bottom:1mm}
+ .acta-facts div{padding:.6mm 1mm}
+ .acta-table .col-num{width:5mm}
+ .acta-table .col-student{width:20%}
+ .acta-tech .acta-table .col-student{width:30%}
+ .acta-table th,.acta-table td{padding:0 .25mm!important}
+ .acta-table thead th{font-size:6.5px;height:3.25mm}
+ .acta-table tbody td{height:3.4mm;font-size:6.8px;line-height:1!important}
+ .acta-table .student-name{font-size:6.35px}
+ .acta-table .student-name.long-name{font-size:5.2px;letter-spacing:-.07px}
+ .acta-table .student-name.very-long-name{font-size:4.4px;letter-spacing:-.12px}
+ .acta-tech .acta-table tbody td{height:3.0mm}
+ .acta-footer{margin-top:2.5mm;gap:6mm}
+ .acta-signature{font-size:7.5px}
+ .acta-signature .acta-sign-name{height:3.7mm}
+ .acta-footnote{font-size:6.2px;margin-top:1mm;line-height:1.1}
+ .acta-module-legend{margin:.8mm 0;font-size:6.7px;line-height:1.06;gap:.4mm 2mm}
+ .acta-placeholder-note{font-size:7px;margin:1mm 0}
+ .acta-page table,.acta-page tr,.acta-footer{break-inside:avoid;page-break-inside:avoid}
+}
+</style>
+
+<div class="acta-toolbar no-print">
+  <a class="btn btn-outline-secondary" href="{{ url_for('grading.reports', section_id=section.id) }}">← Reportes y boletines</a>
+  <button class="btn btn-primary" type="button" onclick="window.print()">Imprimir / Guardar como PDF</button>
+  <span class="text-muted small">Carta horizontal · 40 espacios por hoja</span>
+</div>
+<div class="acta-warning no-print">
+  <strong>Vista previa para revisión.</strong> Las calificaciones pendientes permanecen vacías.
+  Esta acta no confirma automáticamente la promoción ni sustituye la validación del centro.
+  {% if without_number %}<br><strong>Atención:</strong> {{ without_number }} estudiante(s) sin número de orden; se muestran como «S/N».{% endif %}
+</div>
+<div class="acta-scroll">
+{% for page in pages %}
+<section class="acta-page acta-academic" aria-label="Acta académica, hoja {{ page.number }}">
+  <div class="acta-header">
+    <img src="{{ url_for('static', filename='img/logo_minerd_boletin.png') }}" alt="Ministerio de Educación">
+    <div class="acta-heading">
+      <div class="sup">VICEMINISTERIO DE SERVICIOS TÉCNICOS Y PEDAGÓGICOS · DIRECCIÓN GENERAL DE EDUCACIÓN</div>
+      <h1>ACTA FINAL DE CALIFICACIONES</h1>
+      <div class="year">Año escolar {{ section.year.name }}</div>
+    </div>
+    <div class="right-logo"><img src="{{ url_for('static', filename='img/logo_institucional.png') }}" alt="Logo del politécnico"></div>
+  </div>
+  <div class="acta-grade-band">{{ section.grade.name }} · {{ section.name }} · {% if grade == 3 %}PRIMER CICLO · MODALIDAD GENERAL{% else %}SEGUNDO CICLO · MODALIDAD TÉCNICO PROFESIONAL{% endif %}</div>
+  <div class="acta-facts">
+    <div><strong>Dirección regional:</strong> {{ regional }}</div>
+    <div><strong>Centro educativo:</strong> {{ school_name }}</div>
+    <div><strong>Grado:</strong> {{ section.grade.name }}</div>
+    <div><strong>Distrito educativo:</strong> {{ district }}</div>
+    <div><strong>Código del centro:</strong> {{ school_code }}</div>
+    <div><strong>Sección:</strong> {{ section.name }} {% if pages|length > 1 %}· Hoja {{ page.number }}{% endif %}</div>
+  </div>
+  <table class="acta-table academic-table">
+    <thead>
+      <tr>
+        <th rowspan="2" class="col-num head-deep">N.º</th>
+        <th rowspan="2" class="col-student head-deep">NOMBRES DE LOS ESTUDIANTES</th>
+        {% for sub in subjects %}<th colspan="3" title="{{ sub.name }}">{{ sub.code }}</th>{% endfor %}
+      </tr>
+      <tr>{% for sub in subjects %}
+        <th title="Calificación final">C.F.</th>
+        <th title="Calificación completiva final">C.C.</th>
+        <th title="Calificación extraordinaria final">C.EX.</th>
+      {% endfor %}</tr>
+    </thead>
+    <tbody>
+    {% for row in page.rows %}
+      <tr>
+        <td>{{ row.number }}</td>
+        <td class="student-name{% if row.sheet and row.sheet.enrollment.student.user.full_name|length > 55 %} very-long-name{% elif row.sheet and row.sheet.enrollment.student.user.full_name|length > 42 %} long-name{% endif %}">{{ row.sheet.enrollment.student.user.full_name if row.sheet else '' }}</td>
+        {% for score in row.grades %}
+          <td>{{ score.cf if score else '' }}</td>
+          <td>{{ score.ccf if score else '' }}</td>
+          <td>{{ score.cexf if score else '' }}</td>
+        {% endfor %}
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <div class="acta-footer">
+    <div class="acta-signature"><div class="acta-sign-name"></div><div class="acta-sign-line"></div>Secretario/a o docente del centro</div>
+    <div class="acta-signature"><div class="acta-sign-name">{{ director_name }}</div><div class="acta-sign-line"></div>Director/a del centro educativo</div>
+    <div class="acta-signature"><div class="acta-sign-name"></div><div class="acta-sign-line"></div>Director/a del distrito educativo</div>
+  </div>
+  <div class="acta-footnote">
+    C.F.: calificación final · C.C.: calificación completiva final · C.EX.: calificación extraordinaria final.
+    Casillas pendientes en blanco. DOCUMENTO DE REVISIÓN — PENDIENTE DE VALIDACIÓN DE CIERRE.
+  </div>
+</section>
+
+{% if grade in (4, 5, 6) %}
+<section class="acta-page acta-tech" aria-label="Acta de módulos técnicos, hoja {{ page.number }}">
+  <div class="acta-header">
+    <img src="{{ url_for('static', filename='img/logo_minerd_boletin.png') }}" alt="Ministerio de Educación">
+    <div class="acta-heading">
+      <div class="sup">{{ school_name }} · {{ school_code }}</div>
+      <h1>ACTA FINAL · MÓDULOS FORMATIVOS</h1>
+      <div class="year">{{ section.display_name }} · Hoja {{ page.number }} · Año escolar {{ section.year.name }}</div>
+    </div>
+    <div class="right-logo"><img src="{{ url_for('static', filename='img/logo_institucional.png') }}" alt="Logo del politécnico"></div>
+  </div>
+  <div class="acta-grade-band">RESULTADOS FINALES DE LOS MÓDULOS TÉCNICOS</div>
+  {% if modules %}
+  <div class="acta-module-legend">
+    {% for mod in modules %}<div><strong>{{ mod.code }}:</strong> {{ mod.name }}</div>{% endfor %}
+  </div>
+  {% else %}
+  <p class="acta-placeholder-note">No hay módulos formativos asignados a esta sección.</p>
+  {% endif %}
+  <table class="acta-table technical-table">
+    <thead>
+      <tr>
+        <th rowspan="2" class="col-num head-deep">N.º</th>
+        <th rowspan="2" class="col-student head-deep">NOMBRES DE LOS ESTUDIANTES</th>
+        {% for mod in modules %}<th colspan="2" title="{{ mod.name }}">{{ mod.code }}</th>{% endfor %}
+        {% if not modules %}<th>Sin módulos configurados</th>{% endif %}
+      </tr>
+      <tr>
+        {% for mod in modules %}<th>Total</th><th>A/R</th>{% endfor %}
+        {% if not modules %}<th>—</th>{% endif %}
+      </tr>
+    </thead>
+    <tbody>
+    {% for row in page.rows %}
+      <tr>
+        <td>{{ row.number }}</td>
+        <td class="student-name{% if row.sheet and row.sheet.enrollment.student.user.full_name|length > 55 %} very-long-name{% elif row.sheet and row.sheet.enrollment.student.user.full_name|length > 42 %} long-name{% endif %}">{{ row.sheet.enrollment.student.user.full_name if row.sheet else '' }}</td>
+        {% for module in row.modules %}
+          <td>{{ module.total if module else '' }}</td>
+          <td>{{ module.status if module else '' }}</td>
+        {% endfor %}
+        {% if not modules %}<td></td>{% endif %}
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <div class="acta-footer">
+    <div class="acta-signature"><div class="acta-sign-name"></div><div class="acta-sign-line"></div>Secretario/a o docente del centro</div>
+    <div class="acta-signature"><div class="acta-sign-name">{{ director_name }}</div><div class="acta-sign-line"></div>Director/a del centro educativo</div>
+    <div class="acta-signature"><div class="acta-sign-name"></div><div class="acta-sign-line"></div>Director/a del distrito educativo</div>
+  </div>
+  <div class="acta-footnote">
+    Total: calificación definitiva del módulo (solo con todos los RA completados). A: aprobado.
+    Las recuperaciones y los RA detallados se consultan en el registro técnico. No se declara una reprobación automática.
+    DOCUMENTO DE REVISIÓN.
+  </div>
+</section>
+{% endif %}
+{% endfor %}
+</div>
+{% endblock %}
